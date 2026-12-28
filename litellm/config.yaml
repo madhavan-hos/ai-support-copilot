@@ -1,0 +1,35 @@
+model_list:
+  # Fast, low-latency model for classification & response validation
+  - model_name: support-fast
+    litellm_params:
+      model: gemini/gemini-4-helium
+      api_key: os.environ/GEMINI_API_KEY
+
+  # Reasoning model for issue analysis & problem understanding
+  - model_name: support-reasoning
+    litellm_params:
+      model: gemini/gemini-4-helium
+      api_key: os.environ/GEMINI_API_KEY
+
+  # Writer model for customer-facing response generation (streamed)
+  - model_name: support-writer
+    litellm_params:
+      model: gemini/gemini-4-helium
+      api_key: os.environ/GEMINI_API_KEY
+
+  # Optional: Uncomment when you add an OpenAI or Anthropic API key
+  # - model_name: support-fallback
+  #   litellm_params:
+  #     model: openai/gpt-4o-mini
+  #     api_key: os.environ/OPENAI_API_KEY
+
+litellm_settings:
+  drop_params: true
+  num_retries: 2
+  request_timeout: 45
+  fallbacks:
+    - support-reasoning: ["support-fast"]
+    - support-writer: ["support-fast"]
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
