@@ -180,5 +180,5 @@ Never commit real secrets to Git. Set these in `.env.local` for local developmen
 
 ## Deployed Links
 
-- **Next.js Frontend & API (Vercel):** `https://<your-app>.vercel.app`
-- **LiteLLM Proxy Gateway (Render / Railway / Fly.io):** `https://<your-litellm-proxy>.onrender.com`
+- **Next.js Frontend & API (Vercel):** [https://ai-support-copilot-theta.vercel.app](https://ai-support-copilot-theta.vercel.app)
+- **LiteLLM Proxy Gateway (Render):** [https://ai-support-copilot-p8hc.onrender.com](https://ai-support-copilot-p8hc.onrender.com)
